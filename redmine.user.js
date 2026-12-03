@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Redmine Improvements
 // @namespace    https://redmine.flowconcept.de/
-// @version      1.0.4
+// @version      1.0.5
 // @description  Add improvements for redmine for faster work
 // @author       Andreas Schönefeldt
 // @match        https://redmine.flowconcept.de/*
@@ -13,6 +13,12 @@
 
 (function (){
 
+  const STATUS = {
+    TEST_STAGING: 21,
+    FEEDBACK: 4,
+    IN_BEARBEITUNG: 2,
+  }
+
   const fieldSetCurrentDate = (field) => field.value || new Date().toISOString().slice(0, 10);
   const fieldSetStatus = (statusArray) => {
     return (field) => statusArray.find(v => field.querySelector(`option[value="${v}"]`));
@@ -22,7 +28,13 @@
     '#issue_done_ratio': () => 100,
     '#issue_start_date': fieldSetCurrentDate,
     '#issue_assigned_to_id': (field, form) => form.querySelector('#issue_av_id')?.value,
-    '#issue_status_id': fieldSetStatus([11, 17, 4, 2, 3]),
+    '#issue_status_id': fieldSetStatus([
+      STATUS.TEST_STAGING, // Test Staging
+      17,
+      STATUS.FEEDBACK, // Feedback
+      STATUS.IN_BEARBEITUNG, // In Bearbeitung
+      3
+    ]),
     '#issue_notes': (field) => field.value || 'Ist erledigt :)',
   };
 
@@ -32,7 +44,7 @@
       return myself?.value;
     },
     '#issue_start_date': fieldSetCurrentDate,
-    '#issue_status_id': fieldSetStatus([2, 4]),
+    '#issue_status_id': fieldSetStatus([STATUS.IN_BEARBEITUNG, STATUS.FEEDBACK]),
   };
 
   const ASSIGN_TO_ME_ACTIONS = {
@@ -42,13 +54,13 @@
     },
     '#issue_custom_field_values_9': fieldSetStatus(['Testumgebung (Staging)', 'Produktivumgebung']),
     '#issue_start_date': fieldSetCurrentDate,
-    '#issue_status_id': fieldSetStatus([2, 4]),
+    '#issue_status_id': fieldSetStatus([STATUS.IN_BEARBEITUNG, STATUS.FEEDBACK]),
   }
 
   const NEED_FEEDBACK_ACTIONS = {
     '#issue_assigned_to_id': (field, form) => form.querySelector('#issue_av_id')?.value,
     '#issue_start_date': fieldSetCurrentDate,
-    '#issue_status_id': fieldSetStatus([4, 2]),
+    '#issue_status_id': fieldSetStatus([STATUS.FEEDBACK, STATUS.IN_BEARBEITUNG]),
   }
 
   const AV_STORAGE_KEY = 'redmine_av_value';
