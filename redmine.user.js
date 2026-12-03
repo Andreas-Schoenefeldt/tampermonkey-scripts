@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         Redmine Improvements
 // @namespace    https://redmine.flowconcept.de/
-// @version      1.0.5
+// @version      1.0.6
 // @description  Add improvements for redmine for faster work
 // @author       Andreas Schönefeldt
 // @match        https://redmine.flowconcept.de/*
-// @updateURL    https://github.com/Andreas-Schoenefeldt/tampermonkey-scripts/blob/main/redmine.user.js
-// @downloadURL  https://github.com/Andreas-Schoenefeldt/tampermonkey-scripts/blob/main/redmine.user.js
+// @updateURL    https://raw.githubusercontent.com/Andreas-Schoenefeldt/tampermonkey-scripts/main/redmine.user.js
+// @downloadURL  https://raw.githubusercontent.com/Andreas-Schoenefeldt/tampermonkey-scripts/main/redmine.user.js
 // @icon         https://redmine.flowconcept.de/favicon.ico
 // @grant        none
 // ==/UserScript==
