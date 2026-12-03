@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Redmine Improvements
 // @namespace    https://redmine.flowconcept.de/
-// @version      1.0.6
+// @version      1.0.7
 // @description  Add improvements for redmine for faster work
 // @author       Andreas Schönefeldt
 // @match        https://redmine.flowconcept.de/*
@@ -14,9 +14,9 @@
 (function (){
 
   const STATUS = {
-    TEST_STAGING: 21,
-    FEEDBACK: 4,
-    IN_BEARBEITUNG: 2,
+    TEST_STAGING: 21, // Test Staging
+    FEEDBACK: 4, // Feedback
+    IN_BEARBEITUNG: 2, // In Bearbeitung
   }
 
   const fieldSetCurrentDate = (field) => field.value || new Date().toISOString().slice(0, 10);
@@ -28,13 +28,7 @@
     '#issue_done_ratio': () => 100,
     '#issue_start_date': fieldSetCurrentDate,
     '#issue_assigned_to_id': (field, form) => form.querySelector('#issue_av_id')?.value,
-    '#issue_status_id': fieldSetStatus([
-      STATUS.TEST_STAGING, // Test Staging
-      17,
-      STATUS.FEEDBACK, // Feedback
-      STATUS.IN_BEARBEITUNG, // In Bearbeitung
-      3
-    ]),
+    '#issue_status_id': fieldSetStatus([STATUS.TEST_STAGING, 17, STATUS.FEEDBACK, STATUS.IN_BEARBEITUNG, 3]),
     '#issue_notes': (field) => field.value || 'Ist erledigt :)',
   };
 
