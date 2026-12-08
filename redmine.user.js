@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Redmine Improvements
 // @namespace    https://redmine.flowconcept.de/
-// @version      1.0.8109
+// @version      1.0.9
 // @description  Add improvements for redmine for faster work
 // @author       Andreas Schönefeldt
 // @match        https://redmine.flowconcept.de/*

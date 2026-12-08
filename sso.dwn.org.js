@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SSO User Export
 // @namespace    https://sso.dwbn.org/
-// @version      1.0.894
+// @version      1.0.9
 // @description  Allow to export users from sso
 // @author       Andreas Schönefeldt
 // @match        https://sso.dwbn.org/accounts/*

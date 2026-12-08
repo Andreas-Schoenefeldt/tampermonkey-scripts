@@ -1,6 +1,6 @@
 {
   "name": "tampermonkey-scripts",
-  "version": "1.0.839",
+  "version": "1.0.9",
   "description": "Usefull tampermonkey script collection for work",
   "keywords": [
     "tampermonkey",
@@ -20,10 +20,10 @@
   "type": "commonjs",
   "main": "README.md",
   "scripts": {
-    "release": "npx release --files=package.json,redmine.user.js,sso.dwn.org.js --regExp='(version\\W+)(\\d+\\.\\d+\\.\\d+)()(?=[\"'\"'\"'\\s])' -n",
+    "release": "npx release --files=package.json,redmine.user.js,sso.dwn.org.js --regExp='(version\\W+)(\\d+\\.\\d+\\.\\d+)()(\\W)' -n",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "devDependencies": {
-    "easy-release-cli": "^1.0.4"
+    "easy-release-cli": "^1.0.5"
   }
 }
