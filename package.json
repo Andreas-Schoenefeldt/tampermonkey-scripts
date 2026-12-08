@@ -1,0 +1,29 @@
+{
+  "name": "tampermonkey-scripts",
+  "version": "1.0.739,
+  "description": "Usefull tampermonkey script collection for work",
+  "keywords": [
+    "tampermonkey",
+    "automation",
+    "no-bs"
+  ],
+  "homepage": "https://github.com/Andreas-Schoenefeldt/tampermonkey-scripts#readme",
+  "bugs": {
+    "url": "https://github.com/Andreas-Schoenefeldt/tampermonkey-scripts/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Andreas-Schoenefeldt/tampermonkey-scripts.git"
+  },
+  "license": "UNLICENCED",
+  "author": "Andreas Schönefeldt",
+  "type": "commonjs",
+  "main": "README.md",
+  "scripts": {
+    "release": "npx release --files=package.json,redmine.user.js,sso.dwn.org.js --regExp='(version\\W+)(\\d+\\.\\d+\\.\\d+)(\\W)' -n",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "easy-release-cli": "^1.0.4"
+  }
+}

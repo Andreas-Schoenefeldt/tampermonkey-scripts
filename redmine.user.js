@@ -1,8 +1,7 @@
 // ==UserScript==
 // @name         Redmine Improvements
 // @namespace    https://redmine.flowconcept.de/
-// @version      1.0.7
-// @description  Add improvements for redmine for faster work
+// @version      1.0.7109// @description  Add improvements for redmine for faster work
 // @author       Andreas Schönefeldt
 // @match        https://redmine.flowconcept.de/*
 // @updateURL    https://raw.githubusercontent.com/Andreas-Schoenefeldt/tampermonkey-scripts/main/redmine.user.js
@@ -14,6 +13,7 @@
 (function (){
 
   const STATUS = {
+    TEST_STAGING_EXT: 11, // Test Staging (ext)
     TEST_STAGING: 21, // Test Staging
     FEEDBACK: 4, // Feedback
     IN_BEARBEITUNG: 2, // In Bearbeitung
@@ -28,7 +28,7 @@
     '#issue_done_ratio': () => 100,
     '#issue_start_date': fieldSetCurrentDate,
     '#issue_assigned_to_id': (field, form) => form.querySelector('#issue_av_id')?.value,
-    '#issue_status_id': fieldSetStatus([STATUS.TEST_STAGING, 17, STATUS.FEEDBACK, STATUS.IN_BEARBEITUNG, 3]),
+    '#issue_status_id': fieldSetStatus([STATUS.TEST_STAGING, STATUS.TEST_STAGING_EXT, 17, STATUS.FEEDBACK, STATUS.IN_BEARBEITUNG, 3]),
     '#issue_notes': (field) => field.value || 'Ist erledigt :)',
   };
 
