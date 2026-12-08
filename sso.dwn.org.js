@@ -1,7 +1,8 @@
 // ==UserScript==
 // @name         SSO User Export
 // @namespace    https://sso.dwbn.org/
-// @version      1.0.794// @description  Allow to export users from sso
+// @version      1.0.894
+// @description  Allow to export users from sso
 // @author       Andreas Schönefeldt
 // @match        https://sso.dwbn.org/accounts/*
 // @updateURL    https://raw.githubusercontent.com/Andreas-Schoenefeldt/tampermonkey-scripts/main/sso.dwn.org.js
